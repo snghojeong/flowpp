@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <exception>
 #include <iostream>
 #include <flowpp/flowpp.hpp>
@@ -29,10 +30,10 @@ int main() {
         std::cout << "Pipeline execution finished with status: "
                   << result << '\n';
 
+        return result == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
+
     } catch (const std::exception& e) {
         std::cerr << "Runtime error: " << e.what() << '\n';
-        return 1;
+        return EXIT_FAILURE;
     }
-
-    return 0;
 }
